@@ -66,7 +66,9 @@ endif()
 include(GNUInstallDirs)
 install(TARGETS raspad-launcher RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(PROGRAMS packaging/raspad-launcher-helper DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES packaging/raspad-launcher.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+# The panel starts the launcher with the session's PATH, which may not contain the install prefix.
+configure_file(packaging/raspad-launcher.desktop.in raspad-launcher.desktop @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/raspad-launcher.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/raspad-launcher.png DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/48x48/apps)
 
 # Tests: pure JavaScript modules (Exec parser, desktop entry parser, XDG dirs), run with qmltestrunner.

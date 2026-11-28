@@ -24,6 +24,10 @@ ApplicationWindow {
     property bool wasActive: false
     onActiveChanged: {
         if (active) {
+            if (!wasActive && currentCategory === "Run") {
+                // Started with --page Run: the window state can only change once it is mapped.
+                showPage("Run", qsTr("Run"))
+            }
             wasActive = true
         } else if (wasActive && config.closeOnFocusLoss) {
             Qt.quit()
@@ -86,6 +90,10 @@ ApplicationWindow {
         { name: qsTr("Preferences"), page: "Preferences", image: "Preferences.png" },
         { name: qsTr("Run"), page: "Run", image: "Run.png" }
     ]
+
+    // Page shown first: --page <name> on the command line (Home, Radio, Run, ...).
+    property string initialPage: Qt.application.arguments.indexOf("--page") !== -1
+        ? Qt.application.arguments[Qt.application.arguments.indexOf("--page") + 1] || "Home" : "Home"
 
     Component.onCompleted: loadApplications()
 
@@ -428,6 +436,14 @@ ApplicationWindow {
                 categoryList.append(entry)
             }
         }
+        var first = "Home"
+        for (var q = 0; q < categoryList.count; q++) {
+            if (categoryList.get(q).page === initialPage) {
+                first = initialPage
+                showPage(first, categoryList.get(q).name)
+                return
+            }
+        }
         showPage("Home", qsTr("Home"))
     }
 
@@ -436,8 +452,18 @@ ApplicationWindow {
         appDrawLabelText.text = name
         appDrawList.clear()
         if (page === "Run") {
-            runPage.focusInput()
+            // A full screen window covers the on-screen keyboard (a layer shell surface), a
+            // maximized one leaves room for it; the original launcher did the same. Qt asks
+            // for "maximized" without leaving full screen first, so go through "normal".
+            window.showNormal()
+            Qt.callLater(function () {
+                window.showMaximized()
+                runPage.focusInput()
+            })
             return
+        }
+        if (window.visibility !== Window.FullScreen) {
+            window.showFullScreen()
         }
         var programs = categoriedAppList[page] || []
         for (var i = 0; i < programs.length; i++) {

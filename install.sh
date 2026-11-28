@@ -30,5 +30,5 @@ Installed in $PREFIX (configuration: $CONF).
 Try it:            $PREFIX/bin/raspad-launcher
 Panel button:      add "raspad-launcher" to the launchers= line of
                    ~/.config/wf-panel-pi/wf-panel-pi.ini  (wf-panel-pi, Raspberry Pi OS with labwc)
-Make sure $PREFIX/bin is in the PATH of the desktop session.
+The panel button uses absolute paths: $PREFIX/bin need not be in the PATH.
 MSG

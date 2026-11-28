@@ -1,7 +1,17 @@
 #!/bin/sh
 # Makes the launcher behave like a menu button: the first tap opens it, the next one closes it.
-if pgrep -x raspad-launcher >/dev/null; then
-    pkill -x raspad-launcher
+# The launcher is looked up next to this script: ~/.local/bin is often not in the PATH of the
+# desktop session.
+#
+# Process names are cut at 15 characters, so this script (and every subshell of it) is
+# called "raspad-launcher" too. Only processes running the launcher binary count.
+BIN="$(dirname "$(readlink -f "$0")")/raspad-launcher"
+running=""
+for pid in $(pgrep -u "$(id -u)" -x raspad-launcher); do
+    [ "$(readlink "/proc/$pid/exe" 2>/dev/null)" = "$BIN" ] && running="$running $pid"
+done
+if [ -n "$running" ]; then
+    kill $running
 else
-    exec raspad-launcher
+    exec "$BIN"
 fi
