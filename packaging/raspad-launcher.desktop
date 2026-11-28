@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=RasPad Launcher
+Name[it]=Launcher RasPad
+Comment=Full screen application menu for touch screens
+Comment[it]=Menu delle applicazioni a tutto schermo, per il tocco
+Exec=raspad-launcher-helper
+Icon=raspad-launcher
+Terminal=false
+NoDisplay=true
+Categories=Utility;

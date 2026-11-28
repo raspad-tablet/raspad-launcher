@@ -1,0 +1,22 @@
+# RasPad Launcher: ~/.config/raspad-launcher/launcher.conf
+# Every key is optional. "key = value", one per line; values are taken as they are.
+
+# Desktop file ids of the Home page, in this order. Ids that are not installed are skipped.
+#home = chromium.desktop, pcmanfm.desktop, lxterminal.desktop, gqrx.desktop
+
+# Command of the red power button. Default: the first found of pishutdown,
+# lxde-pi-shutdown-helper, wlogout, nwg-bar.
+#shutdown_command = ~/bin/my-shutdown.sh
+
+# Terminal for desktop files with Terminal=true (run as: <terminal> -e <command>).
+# Default: the first found of x-terminal-emulator, foot, lxterminal, xterm.
+#terminal = foot
+
+# Size of everything on screen. 1.0 is the original layout; 1.3 suits fingers on a 10" 1280x800.
+#scale = 1.3
+
+# Icon theme. Default: the GTK setting, else PiXflat if installed.
+#icon_theme = PiXflat
+
+# The launcher closes when another window takes the focus. Set to false to keep it open.
+#close_on_focus_loss = true

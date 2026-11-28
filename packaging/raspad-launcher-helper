@@ -1,0 +1,7 @@
+#!/bin/sh
+# Makes the launcher behave like a menu button: the first tap opens it, the next one closes it.
+if pgrep -x raspad-launcher >/dev/null; then
+    pkill -x raspad-launcher
+else
+    exec raspad-launcher
+fi

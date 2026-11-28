@@ -1,9 +1,13 @@
+#pragma once
+
 #include <QProcess>
 #include <QVariant>
 #include <QDir>
+#include <QtQml/qqmlregistration.h>
 
 class Process : public QProcess {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
     Process(QObject *parent = 0) : QProcess(parent) { }
@@ -19,8 +23,8 @@ public:
         QProcess::start(program, args);
     }
 
-    Q_INVOKABLE bool startDetached(qint64 *pid = nullptr) {
-        return QProcess::startDetached(pid);
+    Q_INVOKABLE bool startDetached() {
+        return QProcess::startDetached(nullptr);
     }
 
     Q_INVOKABLE void setProgram(const QString &program) {

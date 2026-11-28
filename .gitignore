@@ -6,3 +6,5 @@
 Makefile
 moc_*
 qrc_*
+build/
+*.qm
