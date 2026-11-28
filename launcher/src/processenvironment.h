@@ -1,7 +1,11 @@
+#pragma once
+
 #include <QObject>
+#include <QtQml/qqmlregistration.h>
 
 class ProcessEnvironment : public QObject {
     Q_OBJECT
+    QML_ELEMENT
 
 public:
     ProcessEnvironment(QObject *parent = 0) : QObject(parent) {}

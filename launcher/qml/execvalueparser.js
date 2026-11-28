@@ -53,7 +53,7 @@ function replaceFieldCodes(text, appDataObj) {
             var code = '';
             var field = '';
             if (next < text.length - 1) {
-                var code = text[next + 1];
+                code = text[next + 1];
             }
             if (code === 'i') {
                 field = '--icon ' + appDataObj.appIcon;
@@ -93,6 +93,7 @@ function doEscapingSecondLevelAndSplitArguments(text) {
     // quoted == 1, being in a single quoted section.
     // quoted == 2, being in a double quoted section.
     var quoted = 0;
+    var next = '';
     for (var i = 0; i < text.length; i++) {
         var ch = text[i];
         if (isWhiteSpace(ch)) {
@@ -145,7 +146,7 @@ function doEscapingSecondLevelAndSplitArguments(text) {
                     return ['']
                 }
                 i++;
-                var next = text[i];
+                next = text[i];
                 if (next === '"' || next === '\\' || next === '$'
                      || next === '`' || next === '\n') {
                     arg += next;
@@ -179,6 +180,5 @@ function parseCommandLine(appDataObj) {
     var execValue = appDataObj.appExec;
     var escaped1 = doEscapingFirstLevel(execValue);
     var withFields = replaceFieldCodes(escaped1, appDataObj);
-    var arguments = doEscapingSecondLevelAndSplitArguments(withFields)
-    return arguments
+    return doEscapingSecondLevelAndSplitArguments(withFields)
 }
